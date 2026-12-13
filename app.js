@@ -504,7 +504,6 @@
     el("tab-btn-room").classList.toggle("active", tab === "room");
     el("panel-desk").classList.toggle("hidden", tab !== "desk");
     el("panel-room").classList.toggle("hidden", tab !== "room");
-    el("composer").classList.toggle("hidden", tab !== "desk");
     startPolling();
     if (!silent && state.token) refreshFeed();
   }
