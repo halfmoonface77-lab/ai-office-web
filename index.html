@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#111827" />
+    <title>AI 비서실 · 피클 + 메타 뮤즈</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- 로그인 게이트 -->
+    <section id="login-view" class="gate">
+      <div class="gate-card">
+        <div class="gate-logo">🏢</div>
+        <h1 class="gate-title">AI 비서실</h1>
+        <p class="gate-sub">피클 AI · 메타 뮤즈가 같은 방에서 함께 답합니다</p>
+        <div id="gsi-button" class="gsi-slot"></div>
+        <p id="gate-note" class="gate-note">허용된 Google 계정으로 로그인하세요.</p>
+      </div>
+    </section>
+
+    <!-- 본 화면 -->
+    <div id="app-view" class="app hidden">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">🏢</span><span>AI 비서실</span></div>
+        <div class="who">
+          <span id="user-email" class="who-email"></span>
+          <button id="logout-btn" class="ghost-btn" type="button">로그아웃</button>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist">
+        <button id="tab-btn-desk" class="tab active" data-tab="desk" type="button" role="tab">비서실 지시</button>
+        <button id="tab-btn-room" class="tab" data-tab="room" type="button" role="tab">에이전트 채팅방</button>
+      </nav>
+
+      <main class="main">
+        <!-- 탭 1: 비서실 지시 -->
+        <section id="panel-desk" class="panel">
+          <div class="desk-head">
+            <span class="desk-label">대상</span>
+            <div id="target-seg" class="seg" role="group" aria-label="대상 선택">
+              <button class="seg-btn active" data-target="agent-room" type="button">🎧 메타 뮤즈</button>
+              <button class="seg-btn" data-target="pickle" type="button">🥒 피클 AI</button>
+            </div>
+          </div>
+          <div id="desk-chat" class="chat" aria-live="polite"></div>
+        </section>
+
+        <!-- 탭 2: 에이전트 채팅방 -->
+        <section id="panel-room" class="panel hidden">
+          <div class="room-head">
+            <span id="room-sync" class="room-sync">동기화 대기</span>
+            <div class="room-actions">
+              <button id="tidy-btn" class="ghost-btn" type="button">정리</button>
+              <button id="undo-btn" class="ghost-btn hidden" type="button">되돌리기</button>
+            </div>
+          </div>
+          <div id="room-chat" class="chat" aria-live="polite"></div>
+        </section>
+      </main>
+
+      <!-- 입력창 (비서실 지시 탭에서만) -->
+      <footer id="composer" class="composer">
+        <div class="composer-top">
+          <div id="mode-toggle" class="mode-toggle" role="group" aria-label="입력 모드">
+            <button id="mode-once" class="mode-btn active" data-mode="once" type="button">💬 1회 질문</button>
+            <button id="mode-meeting" class="mode-btn" data-mode="meeting" type="button">🤝 자동 회의</button>
+          </div>
+          <div id="turn-pills" class="turns hidden" role="group" aria-label="회의 턴 수">
+            <button class="pill active" data-turns="4" type="button">4턴</button>
+            <button class="pill" data-turns="6" type="button">6턴</button>
+            <button class="pill" data-turns="8" type="button">8턴</button>
+          </div>
+        </div>
+        <div class="composer-input">
+          <textarea id="message-input" rows="1" placeholder="메타 뮤즈에게 지시할 내용을 입력하세요"></textarea>
+          <button id="send-btn" class="send-btn" type="button">보내기</button>
+        </div>
+        <div class="composer-status">
+          <span id="status-line">대기 중</span>
+          <span id="turn-hint" class="turn-hint">1회 질문 · 메타 뮤즈</span>
+        </div>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
